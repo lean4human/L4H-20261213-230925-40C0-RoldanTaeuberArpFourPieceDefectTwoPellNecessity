@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ffcfa5838ed1fd9518cca4df18d8a3ee6da4e2795c755d30f8b285287e638e64",
-      "source": {
-        "revision": "133a241ec05c48e304aa8e50bf07aebe31dc81cb",
-        "path": "README.md",
-        "sha256": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071",
-        "authors": [
-          "Érika Roldán"
-        ],
-        "locator": "Page 36, Section 10, open problems (2), “Four pieces”. The subquestion beginning “Do four pieces reach defect 2 only on this family”.",
-        "prior_credit": "Érika Roldán posed this question and constructed defect-two partitions for all lengths in the Pell family in Corollary 5.5. Trureturing proved a general four-piece defect lower bound in terms of chord areas."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every positive integer $n$ and every partition $P$ of the regular lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ into exactly four pairwise non-congruent convex polyiamonds, the following implication holds?\n\n$$\\Delta(P)=2\\quad\\Longrightarrow\\quad \\exists x,m\\in\\mathbb{Z}_{>0}\\;\\bigl(n=2m\\ \\text{and}\\ x^2-10m^2=1\\bigr).$$",
@@ -35,7 +23,43 @@
           "title": "索菲·陶伯-阿尔普问题中的四块分割是否只在佩尔族达到缺陷二？",
           "value": "证明这一必要条件即可结合原文的构造，完整刻画能用四块达到缺陷二的边长。反例则会给出一个能达到缺陷二的佩尔族外边长。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 0 排除。n = 1 若分成四非空块，六枚格元迫使至少两块各占一枚，违背两两不全等。n = 12 首次进入佩尔族。闭块可共享格边或格点。缺陷前件要求恰为 2。",
+        "correspondence": {
+          "conclusion": "存在正整数 x、m，满足 n = 2m 与 x² − 10m² = 1。等价 Lean 写法为 x ^ 2 = 10 * m ^ 2 + 1。",
+          "correspondence": "原问的 “only” 核对为从合规分割的缺陷二到族成员资格。对每个分割写蕴含等价于对每个边长写「若存在符合条件的分割，则边长在该族」。否证给出一个在族外达到缺陷二的合规分割。管理详情中英文题面与假设、冻结 README 英文原稿和 Lean 的含义一致。",
+          "definitions": "印刷页 2 定义边长 n ≥ 1 的格线正六边形、凸多方格三角形、单位三角形面积、平面全等、分割与缺陷。第 4 页约定 D_r(n) 的恰 r 块范围。冻结文件用 60 度单位基底与有限三角格元集重述。",
+          "hypotheses": "任意正整数 n 和任一含恰四个非空凸多方格三角形的完整分割，四块两两内部不交且两两不全等，面积极差恰为 2。",
+          "reviewer": "site-review-cht5RgSxVgVAhUID04q6YqQAsdYkDCTp4F-nSsuYc8c",
+          "scope": "只对应缺陷二的必要性。推论 5.5 给出从族成员资格到存在分割的方向。同段缺陷一子问对应 A150，另一个子问询问 Corollary 5.2 的四块类似下界。固定定向搜索四份 JSON 中未发现当前子问的同题。",
+          "source_statement": "Érika Roldán，arXiv:2612.12915v1，印刷第 36 页第 10 节问题 (2)「Four pieces」中的 “Do four pieces reach defect 2 only on this family”。“this family” 指同版第 19–20 页推论 5.5。"
+        },
+        "dependencies": "原文印刷页 2、4 的定义，第 19–20 页推论 5.5 的正解及构造，以及第 36 页第 10 节问题 (2)。冻结 Lean 导入 Mathlib 并在文件内定义对象。固定提交 cad7fa71da86027037ee34529a218e3564796e02 的 LowerBound.lean 第 70 行给出相邻下界，可作为背景。",
+        "domains": "原域为全部 n ≥ 1 的三角格正六边形。三角格元用两个整数坐标和方向标记表示，四块用 Fin 4 标号。正佩尔见证由自然数与严格正性给出。",
+        "evidence": {
+          "audit_sha256": "71a9631e91857856b6c1e916e2916dbe9d988cfdc2a2098aca22433436aa6d3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7240a32b889774a8419f4251e3bba3a998686c40940d743ef198373a0837a31"
+        },
+        "nonvacuity": "推论 5.5 的首解 (x,m) = (19,6) 给出 n = 12。四块面积 215、216、216、217，其中等面积的两块为平行四边形和梯形，证明前件可满足。",
+        "preparer": "site-publication-133a241ec05c48e304aa8e50bf07aebe31dc81cb",
+        "reviewer": "site-review-cht5RgSxVgVAhUID04q6YqQAsdYkDCTp4F-nSsuYc8c",
+        "source_sha256": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071",
+        "target_digest": "ffcfa5838ed1fd9518cca4df18d8a3ee6da4e2795c755d30f8b285287e638e64"
+      },
+      "source": {
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "Page 36, Section 10, open problems (2), “Four pieces”. The subquestion beginning “Do four pieces reach defect 2 only on this family”.",
+        "path": "README.md",
+        "prior_credit": "Érika Roldán posed this question and constructed defect-two partitions for all lengths in the Pell family in Corollary 5.5. Trureturing proved a general four-piece defect lower bound in terms of chord areas.",
+        "revision": "133a241ec05c48e304aa8e50bf07aebe31dc81cb",
+        "sha256": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071"
+      },
+      "state": "ready",
+      "target_digest": "ffcfa5838ed1fd9518cca4df18d8a3ee6da4e2795c755d30f8b285287e638e64"
     }
   }
 }
