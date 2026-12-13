@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-230925-40C0-RoldanTaeuberArpFourPieceDefectTwoPellNecessity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ffcfa5838ed1fd9518cca4df18d8a3ee6da4e2795c755d30f8b285287e638e64",
+      "source": {
+        "revision": "133a241ec05c48e304aa8e50bf07aebe31dc81cb",
+        "path": "README.md",
+        "sha256": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071",
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "Page 36, Section 10, open problems (2), “Four pieces”. The subquestion beginning “Do four pieces reach defect 2 only on this family”.",
+        "prior_credit": "Érika Roldán posed this question and constructed defect-two partitions for all lengths in the Pell family in Corollary 5.5. Trureturing proved a general four-piece defect lower bound in terms of chord areas."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every positive integer $n$ and every partition $P$ of the regular lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ into exactly four pairwise non-congruent convex polyiamonds, the following implication holds?\n\n$$\\Delta(P)=2\\quad\\Longrightarrow\\quad \\exists x,m\\in\\mathbb{Z}_{>0}\\;\\bigl(n=2m\\ \\text{and}\\ x^2-10m^2=1\\bigr).$$",
+          "title": "Does defect two with four pieces occur only on the Pell family in the Sophie Taeuber-Arp problem?",
+          "value": "A proof would characterize exactly the side lengths that admit a four-piece partition of defect two, by completing the direction left open by the construction. A counterexample would give a new side length outside the Pell family."
+        },
+        "zh": {
+          "statement": "设 $n$ 为任意正整数，$P$ 为边长 $n$ 的格点正六边形 $\\operatorname{hex}(n)$ 的任一分割，且它恰有四块两两不全等的凸多方格三角形。是否总有下列蕴含？\n\n$$\\Delta(P)=2\\quad\\Longrightarrow\\quad \\exists x,m\\in\\mathbb{Z}_{>0}\\;\\bigl(n=2m,\\;x^2-10m^2=1\\bigr).$$",
+          "title": "索菲·陶伯-阿尔普问题中的四块分割是否只在佩尔族达到缺陷二？",
+          "value": "证明这一必要条件即可结合原文的构造，完整刻画能用四块达到缺陷二的边长。反例则会给出一个能达到缺陷二的佩尔族外边长。"
+        }
+      }
+    }
+  }
 }
