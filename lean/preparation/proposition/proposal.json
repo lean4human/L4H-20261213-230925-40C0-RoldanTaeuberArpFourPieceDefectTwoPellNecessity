@@ -1,0 +1,159 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$",
+      "id": "positive-side-length",
+      "lean_fragment": "1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the regular lattice hexagon $\\operatorname{hex}(n)$ of side length $n$",
+      "id": "regular-lattice-hexagon",
+      "lean_fragment": "private def roldanHexagon (n : ℕ) : Set RoldanPlane :=\n  {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every partition $P$ of the regular lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ into exactly four pairwise non-congruent convex polyiamonds",
+      "id": "every-exactly-four-piece-partition",
+      "lean_fragment": "∀ (n : ℕ) (pieces : Fin 4 → Finset RoldanCell),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex polyiamond is a convex polygon formed by a finite nonempty union of closed unit triangles of the triangular lattice.",
+      "id": "convex-polyiamond",
+      "lean_fragment": "(∀ i, (pieces i).Nonempty ∧ Convex ℝ (roldanPieceRegion (pieces i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "their union is the hexagon",
+      "id": "hexagon-cover",
+      "lean_fragment": "({p | ∃ i, p ∈ roldanPieceRegion (pieces i)} : Set RoldanPlane) = roldanHexagon n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pieces have pairwise disjoint interiors",
+      "id": "pairwise-disjoint-interiors",
+      "lean_fragment": "Disjoint (interior (roldanPieceRegion (pieces i)))\n        (interior (roldanPieceRegion (pieces j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Congruence means that an isometry of the Euclidean plane maps one piece onto the other.",
+      "id": "euclidean-congruence",
+      "lean_fragment": "private def roldanCongruent (first second : Set RoldanPlane) : Prop :=\n  ∃ f : RoldanPlane ≃ RoldanPlane,\n    (∀ p q, roldanSquaredDistance (f p) (f q) = roldanSquaredDistance p q) ∧\n      f '' first = second",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly four pairwise non-congruent convex polyiamonds",
+      "id": "pairwise-noncongruence",
+      "lean_fragment": "¬ roldanCongruent (roldanPieceRegion (pieces i)) (roldanPieceRegion (pieces j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The area $|P_i|$ of a piece counts its unit triangles",
+      "id": "unit-triangle-area",
+      "lean_fragment": "let area (i : Fin 4) := (pieces i).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the defect of $P=(P_1,P_2,P_3,P_4)$ is $\\Delta(P)=\\max_{1\\le i\\le 4}|P_i|-\\min_{1\\le i\\le 4}|P_i|$.",
+      "id": "defect-as-area-spread",
+      "lean_fragment": "  let largest := max (max (area 0) (area 1)) (max (area 2) (area 3))\n  let smallest := min (min (area 0) (area 1)) (min (area 2) (area 3))\n  largest - smallest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Delta(P)=2\\quad\\Longrightarrow\\quad \\exists x,m\\in\\mathbb{Z}_{>0}\\;\\bigl(n=2m\\ \\text{and}\\ x^2-10m^2=1\\bigr).$$",
+      "id": "defect-two-necessity",
+      "lean_fragment": "    1 ≤ n → roldanFourPiecePartition n pieces → roldanDefect pieces = 2 →\n      ∃ x m : ℕ, 0 < x ∧ 0 < m ∧ n = 2 * m ∧ x ^ 2 = 10 * m ^ 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists x,m\\in\\mathbb{Z}_{>0}",
+      "id": "positive-pell-witnesses",
+      "lean_fragment": "∃ x m : ℕ, 0 < x ∧ 0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n=2m",
+      "id": "pell-side-length",
+      "lean_fragment": "n = 2 * m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x^2-10m^2=1",
+      "id": "positive-pell-equation",
+      "lean_fragment": "x ^ 2 = 10 * m ^ 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$(x_0,m_0)=(19,6),\\qquad (x_{j+1},m_{j+1})=(19x_j+60m_j,\\;6x_j+19m_j)\\quad(j\\ge 0).$$",
+      "id": "pell-family-enumeration",
+      "lean_fragment": "∃ x m : ℕ, 0 < x ∧ 0 < m ∧ n = 2 * m ∧ x ^ 2 = 10 * m ^ 2 + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-133a241ec05c48e304aa8e50bf07aebe31dc81cb",
+  "reading": {
+    "en": {
+      "contribution": "The target uses the triangular-lattice cells, plane congruence, and the area spread of exactly four pieces to state the necessity of the Pell condition. A proof would complete the classification together with the construction in Corollary 5.5. A disproof would exhibit a valid partition of defect two at a side length outside the family.",
+      "credit": "Érika Roldán poses the question in arXiv:2612.12915v1 and gives the family and the construction in Corollary 5.5. The paper credits Claude Fable 5.2 with first finding the infinite family. Trureturing establishes the related four-piece chord-discrepancy lower bound in the fixed LowerBound.lean.",
+      "motivation": "Corollary 5.5 constructs a partition of defect two at each side length in an infinite Pell family. Section 10 asks whether any side length outside that family can also admit such a four-piece partition.",
+      "statement": "Is it true that for every positive integer $n$ and every partition $P$ of the regular lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ into exactly four pairwise non-congruent convex polyiamonds, the following implication holds?\n\n$$\\Delta(P)=2\\quad\\Longrightarrow\\quad \\exists x,m\\in\\mathbb{Z}_{>0}\\;\\bigl(n=2m\\ \\text{and}\\ x^2-10m^2=1\\bigr).$$",
+      "title": "Does defect two with four pieces occur only on the Pell family in the Sophie Taeuber-Arp problem?"
+    },
+    "zh": {
+      "contribution": "冻结命题用三角格单位格元、平面全等及四块的面积极差表达佩尔条件的必要性。证明可与推论 5.5 的构造合成边长分类。否证需给出族外边长上一例满足全部条件且缺陷为二的分割。",
+      "credit": "Érika Roldán 在 arXiv:2612.12915v1 提出本题，并在推论 5.5 给出佩尔族及构造。论文注明该无穷族由 Claude Fable 5.2 首先发现。Trureturing 在固定的 LowerBound.lean 中给出相关的四块弦切面积差下界。",
+      "motivation": "推论 5.5 在无穷佩尔族中的每个边长上构造了缺陷为二的分割。第 10 节追问族外是否也有边长容许这样的四块分割。",
+      "statement": "设 $n$ 为任意正整数，$P$ 为边长 $n$ 的格点正六边形 $\\operatorname{hex}(n)$ 的任一分割，且它恰有四块两两不全等的凸多方格三角形。是否总有下列蕴含？\n\n$$\\Delta(P)=2\\quad\\Longrightarrow\\quad \\exists x,m\\in\\mathbb{Z}_{>0}\\;\\bigl(n=2m,\\;x^2-10m^2=1\\bigr).$$",
+      "title": "索菲·陶伯-阿尔普问题中的四块分割是否只在佩尔族达到缺陷二？"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-230925-40C0-RoldanTaeuberArpFourPieceDefectTwoPellNecessity",
+  "review_scope": {
+    "boundary_cases": "n = 0 排除。n = 1 若分成四非空块，六枚格元迫使至少两块各占一枚，违背两两不全等。n = 12 首次进入佩尔族。闭块可共享格边或格点。缺陷前件要求恰为 2。",
+    "correspondence": {
+      "conclusion": "存在正整数 x、m，满足 n = 2m 与 x² − 10m² = 1。等价 Lean 写法为 x ^ 2 = 10 * m ^ 2 + 1。",
+      "correspondence": "原问的 “only” 核对为从合规分割的缺陷二到族成员资格。对每个分割写蕴含等价于对每个边长写「若存在符合条件的分割，则边长在该族」。否证给出一个在族外达到缺陷二的合规分割。管理详情中英文题面与假设、冻结 README 英文原稿和 Lean 的含义一致。",
+      "definitions": "印刷页 2 定义边长 n ≥ 1 的格线正六边形、凸多方格三角形、单位三角形面积、平面全等、分割与缺陷。第 4 页约定 D_r(n) 的恰 r 块范围。冻结文件用 60 度单位基底与有限三角格元集重述。",
+      "hypotheses": "任意正整数 n 和任一含恰四个非空凸多方格三角形的完整分割，四块两两内部不交且两两不全等，面积极差恰为 2。",
+      "reviewer": "site-review-cht5RgSxVgVAhUID04q6YqQAsdYkDCTp4F-nSsuYc8c",
+      "scope": "只对应缺陷二的必要性。推论 5.5 给出从族成员资格到存在分割的方向。同段缺陷一子问对应 A150，另一个子问询问 Corollary 5.2 的四块类似下界。固定定向搜索四份 JSON 中未发现当前子问的同题。",
+      "source_statement": "Érika Roldán，arXiv:2612.12915v1，印刷第 36 页第 10 节问题 (2)「Four pieces」中的 “Do four pieces reach defect 2 only on this family”。“this family” 指同版第 19–20 页推论 5.5。"
+    },
+    "dependencies": "原文印刷页 2、4 的定义，第 19–20 页推论 5.5 的正解及构造，以及第 36 页第 10 节问题 (2)。冻结 Lean 导入 Mathlib 并在文件内定义对象。固定提交 cad7fa71da86027037ee34529a218e3564796e02 的 LowerBound.lean 第 70 行给出相邻下界，可作为背景。",
+    "domains": "原域为全部 n ≥ 1 的三角格正六边形。三角格元用两个整数坐标和方向标记表示，四块用 Fin 4 标号。正佩尔见证由自然数与严格正性给出。",
+    "nonvacuity": "推论 5.5 的首解 (x,m) = (19,6) 给出 n = 12。四块面积 215、216、216、217，其中等面积的两块为平行四边形和梯形，证明前件可满足。",
+    "preparer": "site-publication-133a241ec05c48e304aa8e50bf07aebe31dc81cb",
+    "reviewer": "site-review-cht5RgSxVgVAhUID04q6YqQAsdYkDCTp4F-nSsuYc8c",
+    "source_sha256": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071",
+    "target_digest": "ffcfa5838ed1fd9518cca4df18d8a3ee6da4e2795c755d30f8b285287e638e64"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "Page 36, Section 10, open problems (2), “Four pieces”. The subquestion beginning “Do four pieces reach defect 2 only on this family”.",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán posed this question and constructed defect-two partitions for all lengths in the Pell family in Corollary 5.5. Trureturing proved a general four-piece defect lower bound in terms of chord areas.",
+    "revision": "133a241ec05c48e304aa8e50bf07aebe31dc81cb",
+    "sha256": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071"
+  },
+  "source_digest": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071",
+  "sources": {
+    "README.md": {
+      "sha256": "a60cf16975ca9ee44a915e48baf5ff648775522f16c13c416f2af94183641071"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Coordinates in the basis of two unit vectors meeting at 60 degrees.\nprivate abbrev RoldanPlane := ℝ × ℝ\n\nprivate structure RoldanCell where\n  i : ℤ\n  j : ℤ\n  upper : Bool\n\n-- A unit parallelogram has two closed unit triangles along its short diagonal.\nprivate noncomputable def roldanCellRegion (cell : RoldanCell) : Set RoldanPlane :=\n  let x : ℝ := cell.i\n  let y : ℝ := cell.j\n  if cell.upper = true then\n    convexHull ℝ ({(x + 1, y + 1), (x, y + 1), (x + 1, y)} : Set RoldanPlane)\n  else\n    convexHull ℝ ({(x, y), (x, y + 1), (x + 1, y)} : Set RoldanPlane)\n\nprivate def roldanPieceRegion (piece : Finset RoldanCell) : Set RoldanPlane :=\n  {p | ∃ cell ∈ piece, p ∈ roldanCellRegion cell}\n\nprivate def roldanHexagon (n : ℕ) : Set RoldanPlane :=\n  {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}\n\nprivate noncomputable def roldanSquaredDistance (p q : RoldanPlane) : ℝ :=\n  let dx := p.1 - q.1\n  let dy := p.2 - q.2\n  dx ^ 2 + dx * dy + dy ^ 2\n\nprivate def roldanCongruent (first second : Set RoldanPlane) : Prop :=\n  ∃ f : RoldanPlane ≃ RoldanPlane,\n    (∀ p q, roldanSquaredDistance (f p) (f q) = roldanSquaredDistance p q) ∧\n      f '' first = second\n\nprivate def roldanFourPiecePartition (n : ℕ) (pieces : Fin 4 → Finset RoldanCell) : Prop :=\n  (∀ i, (pieces i).Nonempty ∧ Convex ℝ (roldanPieceRegion (pieces i))) ∧\n    ({p | ∃ i, p ∈ roldanPieceRegion (pieces i)} : Set RoldanPlane) = roldanHexagon n ∧\n    (∀ i j, i ≠ j →\n      Disjoint (interior (roldanPieceRegion (pieces i)))\n        (interior (roldanPieceRegion (pieces j))) ∧\n      ¬ roldanCongruent (roldanPieceRegion (pieces i)) (roldanPieceRegion (pieces j)))\n\nprivate def roldanDefect (pieces : Fin 4 → Finset RoldanCell) : ℕ :=\n  let area (i : Fin 4) := (pieces i).card\n  let largest := max (max (area 0) (area 1)) (max (area 2) (area 3))\n  let smallest := min (min (area 0) (area 1)) (min (area 2) (area 3))\n  largest - smallest\n\n/-- Necessity of the Pell family in the defect-two subquestion of Open Problems (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (pieces : Fin 4 → Finset RoldanCell),\n    1 ≤ n → roldanFourPiecePartition n pieces → roldanDefect pieces = 2 →\n      ∃ x m : ℕ, 0 < x ∧ 0 < m ∧ n = 2 * m ∧ x ^ 2 = 10 * m ^ 2 + 1\n",
+    "state": "preparing",
+    "target_digest": "ffcfa5838ed1fd9518cca4df18d8a3ee6da4e2795c755d30f8b285287e638e64"
+  },
+  "target_id": "proposition"
+}
