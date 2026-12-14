@@ -10,7 +10,8 @@ open private RoldanCell roldanCellRegion roldanPieceRegion roldanHexagon
   roldanSquaredDistance roldanCongruent roldanFourPiecePartition roldanDefect from Target
 
 private def cellEmbedding : RoldanCell ↪ Cell where
-  toFun c := ⟨c.1, c.2, c.3⟩
+  toFun := fun
+    | ⟨i, j, upper⟩ => ⟨i, j, upper⟩
   inj' := by
     rintro ⟨i, j, upper⟩ ⟨i', j', upper'⟩ h
     change Cell.mk i j upper = Cell.mk i' j' upper' at h
@@ -40,16 +41,17 @@ private theorem cell_region_eq (c : RoldanCell) :
     (cellEmbedding c).region = roldanCellRegion c := by
   rcases c with ⟨i, j, upper⟩
   cases upper
-  · change (Cell.mk i j false).region = convexHull ℝ
-      ({((i : ℝ), (j : ℝ)), ((i : ℝ), (j : ℝ) + 1), ((i : ℝ) + 1, (j : ℝ))} : Set Plane)
+  · simp only [roldanCellRegion, Bool.false_eq_true, ↓reduceIte]
+    change (Cell.mk i j false).region = _
     apply Set.Subset.antisymm
     · intro z hz
-      simp [Cell.region, Cell.bounds, Cell.bit, Bounds.region, between] at hz
-      push_cast at hz
-      obtain ⟨⟨hxlo, _⟩, ⟨hylo, _⟩, _, hsum⟩ := hz
+      simp only [Cell.region, Cell.bounds, Cell.bit, Bounds.region, Set.mem_ofPred_eq, between,
+        Bool.false_eq_true, ↓reduceIte, Int.cast_add, Int.cast_zero, Int.cast_one, add_zero] at hz
+      obtain ⟨⟨hxlo, _⟩, ⟨hylo, _⟩, _, hsumHi⟩ := hz
       refine barycentric_mem_triangle z _ _ _
-        (1 - (z.1 - i) - (z.2 - j)) (z.2 - j) (z.1 - i) ?_ ?_ ?_ ?_ ?_
-      · linarith only [hsum]
+        (1 - (z.1 - (i : ℝ)) - (z.2 - (j : ℝ))) (z.2 - (j : ℝ)) (z.1 - (i : ℝ))
+        ?_ ?_ ?_ ?_ ?_
+      · linarith only [hsumHi]
       · linarith only [hylo]
       · linarith only [hxlo]
       · ring
@@ -58,19 +60,20 @@ private theorem cell_region_eq (c : RoldanCell) :
       intro z hz
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
       rcases hz with rfl | rfl | rfl <;>
-        simp [Cell.region, Cell.bounds, Cell.bit, Bounds.region, between] <;>
-        push_cast <;> (repeat' apply And.intro) <;> linarith
-  · change (Cell.mk i j true).region = convexHull ℝ
-      ({((i : ℝ) + 1, (j : ℝ) + 1), ((i : ℝ), (j : ℝ) + 1),
-        ((i : ℝ) + 1, (j : ℝ))} : Set Plane)
+        simp only [Cell.region, Cell.bounds, Cell.bit, Bounds.region, Set.mem_ofPred_eq, between,
+          Bool.false_eq_true, ↓reduceIte, Int.cast_add, Int.cast_zero, Int.cast_one, add_zero] <;>
+        exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
+  · simp only [roldanCellRegion, ↓reduceIte]
+    change (Cell.mk i j true).region = _
     apply Set.Subset.antisymm
     · intro z hz
-      simp [Cell.region, Cell.bounds, Cell.bit, Bounds.region, between] at hz
-      push_cast at hz
-      obtain ⟨⟨_, hxhi⟩, ⟨_, hyhi⟩, hsum, _⟩ := hz
+      simp only [Cell.region, Cell.bounds, Cell.bit, Bounds.region, Set.mem_ofPred_eq, between,
+        Bool.false_eq_true, ↓reduceIte, Int.cast_add, Int.cast_zero, Int.cast_one, add_zero] at hz
+      obtain ⟨⟨_, hxhi⟩, ⟨_, hyhi⟩, hsumLo, _⟩ := hz
       refine barycentric_mem_triangle z _ _ _
-        (z.1 + z.2 - i - j - 1) ((i : ℝ) + 1 - z.1) ((j : ℝ) + 1 - z.2) ?_ ?_ ?_ ?_ ?_
-      · linarith only [hsum]
+        (z.1 + z.2 - (i : ℝ) - (j : ℝ) - 1) ((i : ℝ) + 1 - z.1) ((j : ℝ) + 1 - z.2)
+        ?_ ?_ ?_ ?_ ?_
+      · linarith only [hsumLo]
       · linarith only [hxhi]
       · linarith only [hyhi]
       · ring
@@ -79,8 +82,9 @@ private theorem cell_region_eq (c : RoldanCell) :
       intro z hz
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
       rcases hz with rfl | rfl | rfl <;>
-        simp [Cell.region, Cell.bounds, Cell.bit, Bounds.region, between] <;>
-        push_cast <;> (repeat' apply And.intro) <;> linarith
+        simp only [Cell.region, Cell.bounds, Cell.bit, Bounds.region, Set.mem_ofPred_eq, between,
+          Bool.false_eq_true, ↓reduceIte, Int.cast_add, Int.cast_zero, Int.cast_one, add_zero] <;>
+        exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 
 private theorem mapped_realization_eq (s : Finset RoldanCell) :
     realization (s.map cellEmbedding) = roldanPieceRegion s := by
@@ -154,13 +158,22 @@ theorem wishpool_solution : wishpool_target_prop := by
     exact (no_pairwise_noncongruent_unit hpartition hnc).elim
   · have harea (i : Fin 4) : area p i = ((pieces i).card : ℤ) := by
       simp only [p, area, Finset.card_map]
-    let a (i : Fin 4) := (pieces i).card
-    let largest := max (max (a 0) (a 1)) (max (a 2) (a 3))
-    let smallest := min (min (a 0) (a 1)) (min (a 2) (a 3))
+    let a (i : Fin 4) : ℕ := (pieces i).card
+    let largest : ℕ := max (max (a 0) (a 1)) (max (a 2) (a 3))
+    let smallest : ℕ := min (min (a 0) (a 1)) (min (a 2) (a 3))
     have hdiff : largest - smallest = 2 := hd
+    have hsmallest : smallest ≤ a 0 := by
+      dsimp only [smallest]
+      exact (min_le_left _ _).trans (min_le_left _ _)
+    have hlargest : a 0 ≤ largest := by
+      dsimp only [largest]
+      exact (le_max_left _ _).trans (le_max_left _ _)
+    have hle : smallest ≤ largest := hsmallest.trans hlargest
     have hdiffInt : (largest : ℤ) - (smallest : ℤ) = 2 := by
-      have hle : smallest ≤ largest := by omega
-      rw [← Int.ofNat_sub hle, hdiff]
+      calc
+        (largest : ℤ) - (smallest : ℤ) = ((largest - smallest : ℕ) : ℤ) :=
+          (Int.ofNat_sub hle).symm
+        _ = 2 := by rw [hdiff]
     have hdefect : defect p = 2 := by
       rw [defect_as_four_extrema]
       simp only [harea]
