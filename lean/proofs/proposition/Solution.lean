@@ -9,11 +9,17 @@ open D5.S3.Geometry.Polygons.Roldan.FourPiece
 open private RoldanCell roldanCellRegion roldanPieceRegion roldanHexagon
   roldanSquaredDistance roldanCongruent roldanFourPiecePartition roldanDefect from Target
 
-private def cellEmbedding : RoldanCell ↪ Cell where
-  toFun := fun
-    | ⟨i, j, upper⟩ => ⟨i, j, upper⟩
+private noncomputable def cellEmbedding : RoldanCell ↪ Cell where
+  toFun c := by
+    cases c
+    rename_i i j upper
+    exact Cell.mk i j upper
   inj' := by
-    rintro ⟨i, j, upper⟩ ⟨i', j', upper'⟩ h
+    intro c d h
+    cases c
+    rename_i i j upper
+    cases d
+    rename_i i' j' upper'
     change Cell.mk i j upper = Cell.mk i' j' upper' at h
     injection h with hi hj hu
     subst i'
@@ -39,10 +45,11 @@ private theorem barycentric_mem_triangle (z u v w : Plane) (a b c : ℝ)
 
 private theorem cell_region_eq (c : RoldanCell) :
     (cellEmbedding c).region = roldanCellRegion c := by
-  rcases c with ⟨i, j, upper⟩
+  cases c
+  rename_i i j upper
+  change (Cell.mk i j upper).region = _
   cases upper
   · simp only [roldanCellRegion, Bool.false_eq_true, ↓reduceIte]
-    change (Cell.mk i j false).region = _
     apply Set.Subset.antisymm
     · intro z hz
       simp only [Cell.region, Cell.bounds, Cell.bit, Bounds.region, Set.mem_ofPred_eq, between,
@@ -64,7 +71,6 @@ private theorem cell_region_eq (c : RoldanCell) :
           Bool.false_eq_true, ↓reduceIte, Int.cast_add, Int.cast_zero, Int.cast_one, add_zero] <;>
         exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
   · simp only [roldanCellRegion, ↓reduceIte]
-    change (Cell.mk i j true).region = _
     apply Set.Subset.antisymm
     · intro z hz
       simp only [Cell.region, Cell.bounds, Cell.bit, Bounds.region, Set.mem_ofPred_eq, between,
