@@ -179,7 +179,7 @@ theorem wishpool_solution : wishpool_target_prop := by
       calc
         (largest : ℤ) - (smallest : ℤ) = ((largest - smallest : ℕ) : ℤ) :=
           (Int.ofNat_sub hle).symm
-        _ = 2 := by rw [hdiff]
+        _ = 2 := by norm_num [hdiff]
     have hdefect : defect p = 2 := by
       rw [defect_as_four_extrema]
       simp only [harea]
